@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Masooma's — Hero Section</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CORE VARIABLES --- */
+        :root {
+            --primary-green: #589a31;
+            --vitality-gradient: linear-gradient(135deg, #a3ff47 0%, #589a31 50%, #2C5E1A 100%);
+            --off-white: #F4F7F2;
+            --glass-border: rgba(88, 154, 49, 0.25);
+            --premium-plum: #2D2331;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #000; color: #fff; overflow-x: hidden; width: 100%; }
+
+        /* --- VISIBILITY GATING --- */
+        .view-desktop { display: none !important; }
+        .view-mobile { display: block !important; }
+
+        @media (min-width: 1024px) {
+            .view-desktop { display: block !important; }
+            .view-mobile { display: none !important; }
+        }
+
+        /* --- BACKGROUND --- */
+        .hero-bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(45,35,49,0.4) 0%, transparent 50%, rgba(45,35,49,0.3) 100%); z-index: 2; pointer-events: none; }
+        .bg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; transform: scale(1); will-change: transform, opacity; }
+        .bg-layer.active { opacity: 1; z-index: 1; }
+
+        /* =========================================
+           PARTIAL: MOBILE HEADER & NAV
+           ========================================= */
+        
+        /* 1. The White Header Bar */
+        .mob-header-bar {
+            position: fixed; top: 0; left: 0; width: 100%; height: 70px;
+            background: var(--nav-bg); 
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 2000;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 20px;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        }
+
+        .mob-logo { font-weight: 800; text-transform: uppercase; font-size: 1rem; color: var(--premium-plum); letter-spacing: 1px; }
+
+        .mob-burger-btn {
+            font-size: 1.5rem; color: var(--premium-plum); cursor: pointer;
+            padding: 10px; line-height: 1;
+        }
+
+        /* 2. The Slide-out Menu */
+        .mob-nav-overlay {
+            position: fixed; top: 70px; /* Starts below header */
+            left: 0; width: 100%; height: calc(100vh - 70px);
+            background: #fff; z-index: 1999;
+            transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 20px 30px 40px; 
+            display: flex; flex-direction: column; gap: 20px;
+            overflow-y: auto;
+        }
+        .mob-nav-overlay.is-open { transform: translateX(0); }
+
+        .mob-nav-group { border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .mob-nav-header { font-size: 1.1rem; font-weight: 700; color: var(--premium-plum); display: flex; justify-content: space-between; cursor: pointer; text-transform: uppercase; }
+        .mob-sub-list { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; margin-top: 10px; }
+        .mob-sub-list a { display: block; padding: 8px 0; color: #666; text-decoration: none; font-size: 0.95rem; }
+        
+        /* Updated max-height to accommodate 5+ items */
+        .mob-nav-group.expanded .mob-sub-list { max-height: 500px; }
+        
+        .mob-arrow { transition: transform 0.3s; }
+        .mob-nav-group.expanded .mob-arrow { transform: rotate(180deg); }
+
+        /* =========================================
+           PARTIAL: DESKTOP HEADER & NAV
+           ========================================= */
+        .desk-nav-header {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1400px; height: 70px;
+            background: var(--nav-bg); border-radius: 50px;
+            z-index: 1000;
+            border: 1px solid var(--glass-border);
+            overflow: hidden; transition: height 0.4s ease;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        }
+        .desk-nav-header.expanded { height: 140px; border-radius: 40px; }
+
+        .desk-top-tier {
+            width: 100%; height: 70px;
+            display: grid; grid-template-columns: 200px 1fr 200px;
+            align-items: center; padding: 0 40px;
+        }
+
+        .desk-logo { font-weight: 800; text-transform: uppercase; background: var(--vitality-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.1rem; }
+        
+        .desk-menu-list { display: flex; gap: 40px; list-style: none; justify-content: center; }
+        .desk-link { text-decoration: none; color: var(--premium-plum); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6; padding: 25px 0; display: block; cursor: pointer; }
+        .desk-link:hover { opacity: 1; color: var(--primary-green); }
+
+        .desk-btn-wrapper { text-align: right; }
+
+        .desk-sub-menu-container {
+            position: absolute; top: 70px; left: 0; width: 100%; height: 70px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .desk-sub-group { display: none; gap: 30px; }
+        .desk-sub-group.active { display: flex; animation: fadeIn 0.3s ease; }
+        .desk-sub-link { text-decoration: none; color: #666; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .desk-sub-link:hover { color: var(--primary-green); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================
+           PARTIAL: SHARED & HERO STYLES
+           ========================================= */
+        .btn {
+            text-decoration: none; padding: 15px 30px; border-radius: 60px;
+            font-size: 0.8rem; font-weight: 800; display: inline-flex; align-items: center;
+            gap: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+        }
+        .btn-dark { background: var(--vitality-gradient); color: #fff; box-shadow: 0 10px 25px rgba(88, 154, 49, 0.4); }
+        .dot { width: 10px; height: 10px; background: #fff; border-radius: 50%; box-shadow: 0 0 15px #fff; }
+
+        .hero-container { position: relative; height: 100vh; width: 100%; z-index: 10; padding: 20px; display: flex; }
+        
+        .hero-mob-layout { align-items: flex-end; padding-bottom: 100px; }
+        .hero-mob-content { width: 100%; }
+        .hero-mob-title { font-size: 3.5rem; line-height: 1; margin-bottom: 20px; word-break: break-word; }
+        
+        .hero-desk-layout { align-items: flex-end; justify-content: space-between; padding: 0 60px 80px; }
+        .hero-desk-content { max-width: 60%; }
+        .hero-desk-title { font-size: 7rem; line-height: 0.9; margin-bottom: 30px; }
+        .hero-desk-aside { text-align: right; max-width: 300px; }
+
+        .char { display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <div class="hero-bg-container">
+        <div class="hero-overlay"></div>
+        <video class="bg-layer active" id="bg-0" muted loop playsinline autoplay poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070">
+            <source src="https://assets.zyrosite.com/dWxL2je49ks9BZq5/6786688_assistance_body_1280x720-EZSxCiSbSX85pgJt.mp4" type="video/mp4" media="(min-width: 1024px)">
+        </video>
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop" class="bg-layer" id="bg-1" alt="Recovery">
+        <img src="https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?q=80&w=2069&auto=format&fit=crop" class="bg-layer" id="bg-2" alt="Wellness">
+    </div>
+
+    <div class="view-mobile">
+        <header class="mob-header-bar">
+            <div class="mob-logo">DR. MASOOMA</div>
+            <div class="mob-burger-btn" onclick="toggleMobileNav()">&#9776;</div>
+        </header>
+
+        <nav class="mob-nav-overlay" id="mobNav" aria-hidden="true">
+            <div class="mob-nav-group">
+                <div class="mob-nav-header" onclick="toggleAccordion(this)">Performance <span class="mob-arrow">▼</span></div>
+                <div class="mob-sub-list">
+                    <a href="#">Sports Rehab</a>
+                    <a href="#">Gait Analysis</a>
+                    <a href="#">Conditioning</a>
+                    <a href="#">Prevention</a>
+                    <a href="#">Biomechanics</a>
+                </div>
+            </div>
+            <div class="mob-nav-group">
+                <div class="mob-nav-header" onclick="toggleAccordion(this)">Recovery <span class="mob-arrow">▼</span></div>
+                <div class="mob-sub-list">
+                    <a href="#">Manual Therapy</a>
+                    <a href="#">Soft Tissue</a>
+                    <a href="#">Dry Needling</a>
+                    <a href="#">Cryotherapy</a>
+                </div>
+            </div>
+            <div class="mob-nav-group">
+                <div class="mob-nav-header" onclick="toggleAccordion(this)">The Clinic <span class="mob-arrow">▼</span></div>
+                <div class="mob-sub-list">
+                    <a href="#">Our Story</a>
+                    <a href="#">Meet the Team</a>
+                    <a href="#">Facilities</a>
+                    <a href="#">Philosophy</a>
+                </div>
+            </div>
+            <div class="mob-nav-group">
+                <div class="mob-nav-header" onclick="toggleAccordion(this)">Contact <span class="mob-arrow">▼</span></div>
+                <div class="mob-sub-list">
+                    <a href="#">Location</a>
+                    <a href="#">Direct Booking</a>
+                    <a href="#">Insurance</a>
+                    <a href="#">Inquiries</a>
+                </div>
+            </div>
+            <a href="#" class="btn btn-dark" style="margin-top: 20px; justify-content: center; width: 100%;">Book Now</a>
+        </nav>
+    </div>
+
+    <div class="view-desktop">
+        <header class="desk-nav-header" id="deskHeader">
+            <div class="desk-top-tier">
+                <div class="desk-logo">Dr. Masooma's</div>
+                <ul class="desk-menu-list">
+                    <li><a class="desk-link" onmouseenter="showDeskSub('perf')">Performance</a></li>
+                    <li><a class="desk-link" onmouseenter="showDeskSub('rec')">Recovery</a></li>
+                    <li><a class="desk-link" onmouseenter="showDeskSub('clinic')">The Clinic</a></li>
+                    <li><a class="desk-link" onmouseenter="showDeskSub('contact')">Contact</a></li>
+                </ul>
+                <div class="desk-btn-wrapper"><a href="#" class="btn btn-dark">Book Now</a></div>
+            </div>
+
+            <div class="desk-sub-menu-container" id="deskSubContainer">
+                <div class="desk-sub-group" id="sub-perf">
+                    <a href="#" class="desk-sub-link">Sports Rehab</a>
+                    <a href="#" class="desk-sub-link">Gait Analysis</a>
+                    <a href="#" class="desk-sub-link">Conditioning</a>
+                    <a href="#" class="desk-sub-link">Prevention</a>
+                    <a href="#" class="desk-sub-link">Biomechanics</a>
+                </div>
+                <div class="desk-sub-group" id="sub-rec">
+                    <a href="#" class="desk-sub-link">Manual Therapy</a>
+                    <a href="#" class="desk-sub-link">Soft Tissue</a>
+                    <a href="#" class="desk-sub-link">Dry Needling</a>
+                    <a href="#" class="desk-sub-link">Cryotherapy</a>
+                </div>
+                <div class="desk-sub-group" id="sub-clinic">
+                    <a href="#" class="desk-sub-link">Our Story</a>
+                    <a href="#" class="desk-sub-link">Meet the Team</a>
+                    <a href="#" class="desk-sub-link">Facilities</a>
+                    <a href="#" class="desk-sub-link">Philosophy</a>
+                </div>
+                <div class="desk-sub-group" id="sub-contact">
+                    <a href="#" class="desk-sub-link">Location</a>
+                    <a href="#" class="desk-sub-link">Direct Booking</a>
+                    <a href="#" class="desk-sub-link">Insurance</a>
+                    <a href="#" class="desk-sub-link">Inquiries</a>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <div class="view-mobile">
+        <section class="hero-container hero-mob-layout">
+            <div class="hero-mob-content" id="mob-hero-target"></div>
+        </section>
+    </div>
+    <div class="view-desktop">
+        <section class="hero-container hero-desk-layout">
+            <div class="hero-desk-content" id="desk-title-target"></div>
+            <div class="hero-desk-aside" id="desk-aside-target"></div>
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script>
+        // DATA
+        const slides = [
+            { title: "Expert<br>Motion.", p: "Advanced biomechanics restoring your body to its peak functional state.", btn: "View Treatment", bgId: "bg-0" },
+            { title: "Precision<br>Recovery.", p: "Evidence-based protocols designed for elite wellness seekers.", btn: "Our Approach", bgId: "bg-1" },
+            { title: "Elite<br>Wellness.", p: "Experience the gold standard in human performance and scientific physiotherapy.", btn: "Meet Dr. Masooma", bgId: "bg-2" }
+        ];
+        let currentIdx = 0;
+
+        // ANIMATION RENDERER
+        const renderSlide = (index) => {
+            const data = slides[index];
+            document.querySelectorAll('.bg-layer').forEach(el => gsap.set(el, { zIndex: 0 }));
+            const activeBg = document.getElementById(data.bgId);
+            if(activeBg) {
+                gsap.set(activeBg, { zIndex: 1, opacity: 1 });
+                gsap.fromTo(activeBg, { scale: 1.0 }, { scale: 1.1, duration: 7, ease: "none", overwrite: "auto" });
+            }
+            slides.forEach((s, i) => { if(i !== index) { const o = document.getElementById(s.bgId); if(o) gsap.to(o, { opacity: 0, duration: 1 }); } });
+
+            const mobHTML = `<h1 class="hero-mob-title split-animate">${data.title}</h1><p style="margin-bottom:20px;font-size:1rem;color:#ddd;opacity:0" class="fade-up">${data.p}</p><a href="#" class="btn btn-dark fade-up" style="opacity:0">${data.btn}</a>`;
+            const deskTitleHTML = `<h1 class="hero-desk-title split-animate">${data.title}</h1>`;
+            const deskAsideHTML = `<p style="margin-bottom:30px;font-size:1.1rem;line-height:1.6;opacity:0" class="fade-up">${data.p}</p><a href="#" class="btn btn-dark fade-up" style="opacity:0">${data.btn} <span class="dot"></span></a>`;
+
+            animateTransition(document.getElementById('mob-hero-target'), mobHTML);
+            animateTransition(document.getElementById('desk-title-target'), deskTitleHTML, false);
+            animateTransition(document.getElementById('desk-aside-target'), deskAsideHTML, true);
+        };
+
+        const animateTransition = (container, newHTML, isSimple = false) => {
+            gsap.to(container.children, { opacity: 0, y: -20, duration: 0.5, onComplete: () => {
+                container.innerHTML = newHTML;
+                if(isSimple) {
+                    gsap.fromTo(container.querySelectorAll('.fade-up'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" });
+                } else {
+                    const split = new SplitType(container.querySelector('.split-animate'), { types: 'chars' });
+                    gsap.from(split.chars, { opacity: 0, y: 50, filter: "blur(10px)", stagger: 0.03, duration: 1, ease: "power4.out" });
+                    const extras = container.querySelectorAll('.fade-up');
+                    if(extras.length) gsap.fromTo(extras, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.5, stagger: 0.1 });
+                }
+            }});
+        };
+
+        // INIT
+        renderSlide(0);
+        setInterval(() => { currentIdx = (currentIdx + 1) % slides.length; renderSlide(currentIdx); }, 6000);
+
+        // NAV LOGIC
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobNav');
+            const btn = document.querySelector('.mob-burger-btn');
+            const isOpen = nav.classList.contains('is-open');
+            if(isOpen) { nav.classList.remove('is-open'); btn.innerHTML = '&#9776;'; }
+            else { nav.classList.add('is-open'); btn.innerHTML = '&#10005;'; }
+        }
+        function toggleAccordion(el) { el.parentElement.classList.toggle('expanded'); }
+
+        const deskHeader = document.getElementById('deskHeader');
+        function showDeskSub(id) {
+            deskHeader.classList.add('expanded');
+            document.querySelectorAll('.desk-sub-group').forEach(el => el.classList.remove('active'));
+            const t = document.getElementById('sub-' + id);
+            if(t) t.classList.add('active');
+        }
+        if(deskHeader) {
+            deskHeader.addEventListener('mouseleave', () => {
+                deskHeader.classList.remove('expanded');
+                document.querySelectorAll('.desk-sub-group').forEach(el => el.classList.remove('active'));
+            });
+        }
+    </script>
+</body>
+</html>

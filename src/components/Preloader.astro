@@ -1,0 +1,300 @@
+---
+---
+
+<div id="preloader">
+    <div id="loader-text">Loading Experience...</div>
+
+    <div id="canvas-container"></div>
+
+    <div id="subtitle-container">
+        <div class="subtitle">
+            Healing with <span class="highlight">Precision</span> and <span class="highlight">Care</span>
+        </div>
+        <div class="progress-line"></div>
+    </div>
+</div>
+
+<script is:inline>
+    // Catastrophic failsafe: If the main script fails to load (e.g. import errors),
+    // this will ensure the preloader is removed after 8 seconds.
+    setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        if (preloader && preloader.style.display !== 'none') {
+            console.warn('Preloader dismissed by inline failsafe.');
+            preloader.style.opacity = '0';
+            preloader.style.transition = 'opacity 1s ease';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 1000);
+        }
+    }, 8000);
+</script>
+
+<script>
+    import * as THREE from 'three';
+    import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+    import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+    import { gsap } from 'gsap';
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const preloader = document.getElementById('preloader');
+        if (!preloader) return;
+        
+        // --- 1. SCENE SETUP ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#1A2F25'); // Deep Jungle Green
+        scene.fog = new THREE.Fog('#1A2F25', 15, 50);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 22);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        
+        // ENABLE LOCAL CLIPPING
+        renderer.localClippingEnabled = true;
+        
+        const canvasContainer = document.getElementById('canvas-container');
+        if(canvasContainer) canvasContainer.appendChild(renderer.domElement);
+
+        // --- 2. LIGHTING ---
+        // Ambient Light
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        // Soft Directional Light for shape definition
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.3);
+        dirLight.position.set(10, 15, 10);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048; 
+        dirLight.shadow.mapSize.height = 2048;
+        scene.add(dirLight);
+
+        // Point Light matching the new lighter sage color
+        const greenLight = new THREE.PointLight(0x98D8A1, 2.5, 30); 
+        greenLight.position.set(0, -5, 5);
+        scene.add(greenLight);
+
+        // --- 3. MOUSE & 2.5D VARIABLES ---
+        const cursor = { x: 0, y: 0 };
+        const textGroup = new THREE.Group(); // Group to hold text for parallax rotation
+        scene.add(textGroup);
+
+        window.addEventListener('mousemove', (event) => {
+            // Normalize mouse position (-0.5 to 0.5)
+            cursor.x = (event.clientX / window.innerWidth) - 0.5;
+            cursor.y = (event.clientY / window.innerHeight) - 0.5;
+        });
+
+        // --- 4. TEXT & ANIMATION ---
+        const loader = new FontLoader();
+        
+        function hidePreloader() {
+             if (preloader.style.display === 'none') return;
+             
+             gsap.to(preloader, {
+                opacity: 0,
+                duration: 1,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    preloader.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Use a local font or CDN. CDN is reliable for this example.
+        loader.load(
+            'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/fonts/helvetiker_regular.typeface.json', 
+            function (font) {
+                
+                const loaderText = document.getElementById('loader-text');
+                if(loaderText) loaderText.style.opacity = '0';
+
+                const textString = "Dr. Mohsin's\nAdvanced Physiorehab";
+                
+                const geometry = new TextGeometry(textString, {
+                    font: font,
+                    size: 1.8,  
+                    height: 0.3, 
+                    curveSegments: 12,
+                    bevelEnabled: true,
+                    bevelThickness: 0.04,
+                    bevelSize: 0.02,
+                    bevelOffset: 0,
+                    bevelSegments: 5
+                });
+
+                geometry.center();
+
+                // --- CORRECTED CLIPPING PLANE ---
+                const revealPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), -20); 
+
+                // Matte Lighter Sage Green Material to pop against dark background
+                const material = new THREE.MeshStandardMaterial({
+                    color: 0x98D8A1, 
+                    roughness: 1.0, 
+                    metalness: 0.0,
+                    clippingPlanes: [ revealPlane ], 
+                    clipShadows: true
+                });
+
+                const textMesh = new THREE.Mesh(geometry, material);
+                textMesh.castShadow = true;
+                textMesh.receiveShadow = true;
+                
+                // Note: We add the mesh to the GROUP now, not directly to scene
+                textGroup.add(textMesh);
+
+                // --- GSAP ANIMATION SEQUENCES ---
+                const tl = gsap.timeline({
+                    onComplete: () => {
+                        hidePreloader();
+                    }
+                });
+
+                // A. Camera Slow Pull-Back (Cinematic Intro)
+                gsap.from(camera.position, {
+                    z: 18, 
+                    duration: 6,
+                    ease: "power2.out"
+                });
+
+                // B. Wipe Reveal (Left to Right)
+                tl.to(revealPlane, {
+                    constant: 20, 
+                    duration: 5, // Slowed down slightly
+                    ease: "power1.inOut"
+                });
+
+                // C. Subtitle Fade In
+                tl.to("#subtitle-container", {
+                    opacity: 1,
+                    duration: 2
+                }, "-=2.5"); 
+
+                // D. Progress Line
+                tl.to(".progress-line", {
+                    width: "80px", 
+                    duration: 1.5,
+                    ease: "expo.out"
+                }, "-=1.5");
+                
+                // Add a slight hold before fading out
+                tl.to({}, { duration: 1 });
+
+            },
+            // onProgress
+            undefined,
+            // onError
+            function (err) {
+                console.error("Font loading failed:", err);
+                hidePreloader();
+            }
+        );
+
+        // --- 5. RENDER LOOP ---
+        const clock = new THREE.Clock();
+        let animationId: number;
+
+        function animate() {
+            // Stop animation if preloader is hidden
+            if (preloader.style.display === 'none') return;
+            
+            animationId = requestAnimationFrame(animate);
+            
+            const time = clock.getElapsedTime();
+
+            // --- 2.5D PARALLAX EFFECT ---
+            // Gently rotate the text group based on mouse position
+            // Target X Rotation: Base angle (-0.05) + Mouse influence
+            const targetRotX = -0.05 + (cursor.y * 0.1); 
+            const targetRotY = cursor.x * 0.15;
+
+            // Lerp (Linear Interpolation) for smoothness
+            textGroup.rotation.x += (targetRotX - textGroup.rotation.x) * 0.05;
+            textGroup.rotation.y += (targetRotY - textGroup.rotation.y) * 0.05;
+
+            // --- FLOATING ANIMATION ---
+            // Subtle sine wave float on Y axis
+            textGroup.position.y = Math.sin(time * 0.8) * 0.1;
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+    });
+</script>
+
+<style>
+    /* --- PRELOADER STYLES --- */
+    #preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #1A2F25; /* Deep Jungle Green (Dark Mode) */
+        z-index: 9999;
+        font-family: 'Inter', sans-serif; /* Use Inter to match site orMontserrat as requested */
+    }
+
+    #canvas-container {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        z-index: 1;
+    }
+
+    #subtitle-container {
+        position: absolute;
+        /* Moved lower to accommodate the lowered 3D title */
+        top: 85%; 
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        text-align: center;
+        opacity: 0; 
+        width: 100%;
+        pointer-events: none; /* Let clicks pass through to canvas if needed */
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #E8F5E9; /* Off-white for dark background */
+        margin-bottom: 15px;
+    }
+
+    .highlight {
+        color: #98D8A1; /* Lighter Sage Green for contrast */
+        font-weight: 600;
+    }
+
+    .progress-line {
+        width: 0%;
+        height: 2px;
+        background: #98D8A1; /* Lighter Sage Green */
+        margin: 0 auto;
+    }
+
+    #loader-text {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        color: #98D8A1; /* Lighter Sage Green */
+        font-size: 0.8rem;
+        opacity: 0.5;
+        transition: opacity 0.5s;
+    }
+</style>

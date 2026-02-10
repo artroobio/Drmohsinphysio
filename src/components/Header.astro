@@ -1,0 +1,252 @@
+---
+---
+
+<header class="mob-header-bar view-mobile">
+    <div class="mob-logo">DR. MOHSIN</div>
+    <div class="mob-burger-btn" id="mobBurgerBtn">&#9776;</div>
+</header>
+
+<nav class="mob-nav-overlay view-mobile" id="mobNav" aria-hidden="true">
+    <div class="mob-nav-group">
+        <div class="mob-nav-header">Performance <span class="mob-arrow">▼</span></div>
+        <div class="mob-sub-list">
+            <a href="#">Sports Rehab</a>
+            <a href="#">Gait Analysis</a>
+            <a href="#">Conditioning</a>
+            <a href="#">Prevention</a>
+            <a href="#">Biomechanics</a>
+        </div>
+    </div>
+    <div class="mob-nav-group">
+        <div class="mob-nav-header">Recovery <span class="mob-arrow">▼</span></div>
+        <div class="mob-sub-list">
+            <a href="#">Manual Therapy</a>
+            <a href="#">Soft Tissue</a>
+            <a href="#">Dry Needling</a>
+            <a href="#">Cryotherapy</a>
+        </div>
+    </div>
+    <div class="mob-nav-group">
+        <div class="mob-nav-header">The Clinic <span class="mob-arrow">▼</span></div>
+        <div class="mob-sub-list">
+            <a href="#">Our Story</a>
+            <a href="#">Meet the Team</a>
+            <a href="#">Facilities</a>
+            <a href="#">Philosophy</a>
+        </div>
+    </div>
+    <div class="mob-nav-group">
+        <div class="mob-nav-header">Contact <span class="mob-arrow">▼</span></div>
+        <div class="mob-sub-list">
+            <a href="#">Location</a>
+            <a href="#">Direct Booking</a>
+            <a href="#">Insurance</a>
+            <a href="#">Inquiries</a>
+        </div>
+    </div>
+    <a href="#" class="btn btn-dark" style="margin-top: 20px; justify-content: center; width: 100%;">Book Now</a>
+</nav>
+
+<header class="desk-nav-header view-desktop" id="deskHeader">
+    <div class="desk-top-tier">
+        <div class="desk-logo">Dr. Mohsin's</div>
+        <ul class="desk-menu-list">
+            <li><a class="desk-link" data-sub="perf">Performance</a></li>
+            <li><a class="desk-link" data-sub="rec">Recovery</a></li>
+            <li><a class="desk-link" data-sub="clinic">The Clinic</a></li>
+            <li><a class="desk-link" data-sub="contact">Contact</a></li>
+        </ul>
+        <div class="desk-btn-wrapper"><a href="#" class="btn btn-dark">Book Now</a></div>
+    </div>
+
+    <div class="desk-sub-menu-container" id="deskSubContainer">
+        <div class="desk-sub-group" id="sub-perf">
+            <a href="#" class="desk-sub-link">Sports Rehab</a>
+            <a href="#" class="desk-sub-link">Gait Analysis</a>
+            <a href="#" class="desk-sub-link">Conditioning</a>
+            <a href="#" class="desk-sub-link">Prevention</a>
+            <a href="#" class="desk-sub-link">Biomechanics</a>
+        </div>
+        <div class="desk-sub-group" id="sub-rec">
+            <a href="#" class="desk-sub-link">Manual Therapy</a>
+            <a href="#" class="desk-sub-link">Soft Tissue</a>
+            <a href="#" class="desk-sub-link">Dry Needling</a>
+            <a href="#" class="desk-sub-link">Cryotherapy</a>
+        </div>
+        <div class="desk-sub-group" id="sub-clinic">
+            <a href="#" class="desk-sub-link">Our Story</a>
+            <a href="#" class="desk-sub-link">Meet the Team</a>
+            <a href="#" class="desk-sub-link">Facilities</a>
+            <a href="#" class="desk-sub-link">Philosophy</a>
+        </div>
+        <div class="desk-sub-group" id="sub-contact">
+            <a href="#" class="desk-sub-link">Location</a>
+            <a href="#" class="desk-sub-link">Direct Booking</a>
+            <a href="#" class="desk-sub-link">Insurance</a>
+            <a href="#" class="desk-sub-link">Inquiries</a>
+        </div>
+    </div>
+</header>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- MOBILE NAV LOGIC ---
+        const mobBurgerBtn = document.getElementById('mobBurgerBtn');
+        const mobNav = document.getElementById('mobNav');
+        
+        if (mobBurgerBtn && mobNav) {
+            mobBurgerBtn.addEventListener('click', () => {
+                const isOpen = mobNav.classList.contains('is-open');
+                if(isOpen) { 
+                    mobNav.classList.remove('is-open'); 
+                    mobBurgerBtn.innerHTML = '&#9776;'; 
+                } else { 
+                    mobNav.classList.add('is-open'); 
+                    mobBurgerBtn.innerHTML = '&#10005;'; 
+                }
+            });
+        }
+
+        const mobHeaders = document.querySelectorAll('.mob-nav-header');
+        mobHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                header.parentElement?.classList.toggle('expanded');
+            });
+        });
+
+        // --- DESKTOP NAV LOGIC ---
+        const deskHeader = document.getElementById('deskHeader');
+        const deskLinks = document.querySelectorAll('.desk-link');
+        const subGroups = document.querySelectorAll('.desk-sub-group');
+
+        if (deskHeader) {
+            deskLinks.forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    const id = link.getAttribute('data-sub');
+                    if (id) {
+                        deskHeader.classList.add('expanded');
+                        subGroups.forEach(el => el.classList.remove('active'));
+                        const target = document.getElementById('sub-' + id);
+                        if(target) target.classList.add('active');
+                    }
+                });
+            });
+
+            deskHeader.addEventListener('mouseleave', () => {
+                deskHeader.classList.remove('expanded');
+                subGroups.forEach(el => el.classList.remove('active'));
+            });
+        }
+    });
+</script>
+
+<style>
+    /* --- VIEW GATING --- */
+    .view-desktop { display: none !important; }
+    .view-mobile { display: block !important; }
+
+    @media (min-width: 1024px) {
+        .view-desktop { display: block !important; }
+        .view-mobile { display: none !important; }
+    }
+
+    /* --- MOBILE HEADER & NAV --- */
+    .mob-header-bar {
+        position: fixed; top: 0; left: 0; width: 100%; height: 70px;
+        background: rgba(255, 255, 255, 0.95); 
+        border-bottom: 1px solid var(--glass-border);
+        z-index: 2000;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 0 20px;
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    }
+
+    .mob-logo { font-weight: 800; text-transform: uppercase; font-size: 1rem; color: var(--premium-plum); letter-spacing: 1px; }
+
+    .mob-burger-btn {
+        font-size: 1.5rem; color: var(--premium-plum); cursor: pointer;
+        padding: 10px; line-height: 1;
+    }
+
+    .mob-nav-overlay {
+        position: fixed; top: 70px; /* Starts below header */
+        left: 0; width: 100%; height: calc(100vh - 70px);
+        background: #fff; z-index: 1999;
+        transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        padding: 20px 30px 40px; 
+        display: flex; flex-direction: column; gap: 20px;
+        overflow-y: auto;
+    }
+    .mob-nav-overlay.is-open { transform: translateX(0); }
+
+    .mob-nav-group { border-bottom: 1px solid #eee; padding-bottom: 15px; }
+    .mob-nav-header { font-size: 1.1rem; font-weight: 700; color: var(--premium-plum); display: flex; justify-content: space-between; cursor: pointer; text-transform: uppercase; }
+    .mob-sub-list { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; margin-top: 10px; }
+    .mob-sub-list a { display: block; padding: 8px 0; color: #666; text-decoration: none; font-size: 0.95rem; }
+    
+    .mob-nav-group.expanded .mob-sub-list { max-height: 500px; }
+    
+    .mob-arrow { transition: transform 0.3s; }
+    .mob-nav-group.expanded .mob-arrow { transform: rotate(180deg); }
+
+    /* --- DESKTOP HEADER & NAV --- */
+    .desk-nav-header {
+        position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+        width: 95%; max-width: 1400px; height: 70px;
+        background: rgba(255, 255, 255, 0.95); border-radius: 50px;
+        z-index: 1000;
+        border: 1px solid var(--glass-border);
+        overflow: hidden; transition: height 0.4s ease;
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        box-sizing: border-box;
+    }
+    .desk-nav-header.expanded { height: 140px; border-radius: 40px; }
+
+    .desk-top-tier {
+        width: 100%; height: 70px;
+        display: grid; grid-template-columns: 200px 1fr 200px;
+        align-items: center; padding: 0 60px;
+        box-sizing: border-box;
+    }
+
+    .desk-logo { font-weight: 800; text-transform: uppercase; background: var(--vitality-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.1rem; }
+    
+    .desk-menu-list { display: flex; gap: 40px; list-style: none; justify-content: center; margin: 0; padding: 0; }
+    .desk-link { text-decoration: none; color: var(--premium-plum); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6; padding: 25px 0; display: block; cursor: pointer; transition: opacity 0.3s, color 0.3s; }
+    .desk-link:hover { opacity: 1; color: var(--primary-green); }
+
+    .desk-btn-wrapper { 
+        text-align: right; 
+        padding-right: 0;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .desk-sub-menu-container {
+        position: absolute; top: 70px; left: 0; width: 100%; height: 70px;
+        border-top: 1px solid rgba(0,0,0,0.05);
+        display: flex; justify-content: center; align-items: center;
+    }
+    .desk-sub-group { display: none; gap: 30px; }
+    .desk-sub-group.active { display: flex; animation: fadeIn 0.3s ease; }
+    .desk-sub-link { text-decoration: none; color: #666; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+    .desk-sub-link:hover { color: var(--primary-green); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .btn {
+        text-decoration: none; 
+        padding: 15px 30px; 
+        border-radius: 60px;
+        font-size: 0.8rem; 
+        font-weight: 800; 
+        display: inline-flex; 
+        align-items: center;
+        gap: 12px; 
+        letter-spacing: 1.5px; 
+        text-transform: uppercase;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+    .btn-dark { background: var(--vitality-gradient); color: #fff; box-shadow: 0 10px 25px rgba(88, 154, 49, 0.4); }
+</style>

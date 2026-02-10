@@ -1,0 +1,47 @@
+---
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Dr. Moshin - Leading Physiotherapy" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+         <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+<style is:global>
+	:root {
+		--primary-green: #589a31;
+        --deep-forest: #2C5E1A;
+        --electric-lime: #a3ff47;
+        --premium-plum: #2D2331;
+        --vitality-gradient: linear-gradient(135deg, #a3ff47 0%, #589a31 50%, #2C5E1A 100%);
+        --off-white: #F4F7F2;
+        --glass-border: rgba(88, 154, 49, 0.25);
+	}
+	html {
+		font-family: 'Inter', sans-serif;
+		background: var(--off-white);
+        scroll-behavior: smooth;
+		overflow-x: hidden;
+	}
+    body {
+        margin: 0;
+        padding: 0;
+		overflow-x: hidden;
+    }
+</style>

@@ -1,0 +1,231 @@
+---
+---
+
+<section class="portfolio-section">
+    <div class="portfolio-container-inner">
+        <div class="portfolio-header">
+            <span class="sticky-pre fade-in-text">TARGET FOCUS</span>
+            <h2 class="sticky-heading split-text-anim">Who We Help.</h2>
+        </div>
+        
+        <div class="project-grid">
+            <a href="javascript:void(0);" class="project-card">
+                <div class="image-wrapper">
+                    <img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/2149173483-ln0lJqOARcVZ8u1k.jpg" alt="Elite Recovery program">
+                </div>
+                <span class="tags">Performance</span>
+                <h2 class="project-title">Elite Recovery</h2>
+            </a>
+
+            <a href="javascript:void(0);" class="project-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=1974&auto=format&fit=crop" alt="Deep Integration therapy">
+                </div>
+                <span class="tags">Manual</span>
+                <h2 class="project-title">Deep Integration</h2>
+            </a>
+
+            <a href="javascript:void(0);" class="project-card">
+                <div class="image-wrapper">
+                    <img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/2150321571-xdvEyZbIz3shlBZy.jpg" alt="Motor Training session">
+                </div>
+                <span class="tags">Neural</span>
+                <h2 class="project-title">Motor Training</h2>
+            </a>
+
+            <a href="javascript:void(0);" class="project-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop" alt="Structural Alignment procedure">
+                </div>
+                <span class="tags">Foundation</span>
+                <h2 class="project-title">Structural Alignment</h2>
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import SplitType from 'split-type';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        // --- 1. Header Text Animation ---
+        const heading = document.querySelector('.split-text-anim');
+        const preHeader = document.querySelector('.fade-in-text');
+
+        if(heading && preHeader) {
+            // Split text into characters
+            const split = new SplitType(heading as HTMLElement, { types: 'chars' });
+            
+            // Timeline for Header
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.portfolio-header',
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+
+            tl.fromTo(preHeader, 
+                { opacity: 0, y: 20 }, 
+                { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }
+            )
+            .fromTo(split.chars, 
+                { opacity: 0, y: 50, rotateX: -90 }, 
+                { opacity: 1, y: 0, rotateX: 0, stagger: 0.05, duration: 1, ease: "back.out(1.7)" }, 
+                "-=0.6"
+            );
+        }
+
+        // --- 2. Card Animation (Existing) ---
+        const cards = document.querySelectorAll('.project-card');
+        
+        cards.forEach((card, index) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%", 
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+    });
+</script>
+
+<style>
+    /* --- CSS VARIABLES are global --- */
+
+    /* --- PORTFOLIO SECTION STYLES --- */
+    .portfolio-section {
+        font-family: 'Inter', sans-serif;
+        max-width: 100%;
+        padding: 150px 80px;
+        background: #fff;
+        position: relative;
+        z-index: 20;
+        display: block;
+        border-top: 1px solid rgba(0,0,0,0.05);
+        box-sizing: border-box;
+    }
+
+    .portfolio-container-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .portfolio-header {
+        margin-bottom: 100px;
+    }
+
+    .sticky-pre {
+        background: var(--vitality-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        display: inline-block;
+        font-size: 0.9rem;
+    }
+
+    .sticky-heading {
+        font-size: 2.5rem;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        color: var(--premium-plum);
+        margin: 0;
+    }
+
+    /* Grid Layout */
+    .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 100px 50px; /* Row gap 100px, Column gap 50px */
+        width: 100%;
+    }
+
+    /* Individual Card */
+    .project-card {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        
+        /* Initial State for Animation */
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    /* Image Container */
+    .image-wrapper {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: 40px;
+        overflow: hidden;
+        box-shadow: 0 40px 80px rgba(45, 35, 49, 0.1);
+        border: 1px solid var(--glass-border);
+        margin-bottom: 35px;
+        position: relative;
+    }
+
+    .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        display: block;
+    }
+
+    /* Text Styles */
+    .tags {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 700;
+        color: #888;
+        display: block;
+        margin-bottom: 15px;
+        transition: color 0.3s;
+    }
+
+    .project-title {
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: var(--premium-plum);
+        margin: 0;
+        transition: color 0.3s;
+    }
+
+    /* --- HOVER EFFECTS --- */
+    .project-card:hover .image-wrapper img {
+        transform: scale(1.05);
+    }
+    
+    .project-card:hover .project-title {
+        color: #589a31; /* Primary Green */
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 1024px) {
+        .portfolio-section {
+            padding: 80px 20px;
+        }
+        .project-grid {
+            grid-template-columns: 1fr; /* Stack vertically */
+            gap: 60px;
+        }
+        .sticky-heading {
+            font-size: 3rem;
+        }
+    }
+
+    /* Animation Helpers */
+    :global(.char) { display: inline-block; }
+</style>

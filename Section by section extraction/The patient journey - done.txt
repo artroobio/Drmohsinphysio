@@ -1,0 +1,333 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+    /* --- GLOBAL RESET --- */
+    /* Vital to keep padding inside the width calculations */
+    * { box-sizing: border-box; }
+
+    /* --- CSS VARIABLES & FONTS --- */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+        --electric-lime: #a3ff47;
+        --deep-forest: #2C5E1A;
+        --premium-plum: #2D2331;
+        --vitality-gradient: linear-gradient(135deg, #a3ff47 0%, #589a31 50%, #2C5E1A 100%);
+        --off-white: #F4F7F2;
+        --glass-border: rgba(88, 154, 49, 0.25);
+    }
+
+    /* --- JOURNEY SECTION STYLES --- */
+    .journey-section {
+        font-family: 'Inter', sans-serif;
+        padding: 150px 80px;
+        background: var(--off-white);
+        position: relative;
+        z-index: 10;
+        border-top: 1px solid rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .journey-header {
+        text-align: center;
+        margin-bottom: 120px;
+    }
+
+    .sticky-pre {
+        background: var(--vitality-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        display: inline-block;
+        font-size: 0.9rem;
+    }
+
+    .sticky-heading {
+        font-size: 4rem;
+        line-height: 1;
+        letter-spacing: -3px;
+        color: var(--premium-plum);
+        margin: 0;
+    }
+
+    /* Timeline Container */
+    .journey-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 100px; 
+    }
+
+    /* The SVG Line */
+    .journey-path-svg {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%); 
+        width: 4px;
+        height: 100%;
+        overflow: visible;
+        z-index: 1;
+    }
+
+    /* Individual Steps */
+    .journey-step {
+        display: flex;
+        justify-content: center; 
+        align-items: center;
+        width: 100%;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Step Content Box */
+    .step-content {
+        width: 40%; 
+        padding: 60px;
+        background: #fff;
+        border-radius: 40px;
+        border: 1px solid var(--glass-border);
+        position: relative;
+        z-index: 5;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.03);
+        
+        /* Initial State */
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    .step-number {
+        color: var(--electric-lime);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.8rem;
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .step-title {
+        font-size: 2rem;
+        color: var(--premium-plum);
+        margin: 0 0 20px 0;
+        font-weight: 600;
+    }
+
+    .step-desc {
+        color: #666;
+        line-height: 1.6;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    /* Center Dot Indicator */
+    .step-indicator {
+        width: 68px;
+        height: 68px;
+        background: #fff;
+        border: 3px solid var(--electric-lime);
+        border-radius: 50%;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        flex-shrink: 0; 
+        margin: 0 40px; 
+    }
+
+    /* Inner Dot (Fills up) */
+    .step-dot {
+        width: 20px;
+        height: 20px;
+        background: var(--vitality-gradient);
+        border-radius: 50%;
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    /* Empty Spacer for Layout Balance */
+    .step-spacer {
+        width: 40%; 
+    }
+
+    /* Alternating Layout Logic */
+    .journey-step:nth-child(odd) { flex-direction: row; }
+    .journey-step:nth-child(even) { flex-direction: row-reverse; }
+
+    /* --- RESPONSIVE FIXES (UPDATED) --- */
+    @media (max-width: 1024px) {
+        .journey-section { padding: 80px 20px; }
+        .journey-container { gap: 60px; }
+        
+        /* Reset flex direction for mobile */
+        .journey-step:nth-child(odd),
+        .journey-step:nth-child(even) { 
+            flex-direction: row; 
+            justify-content: flex-start;
+        }
+        
+        /* Move line to left */
+        .journey-path-svg { 
+            left: 34px; 
+            transform: none; 
+        }
+        
+        /* Fix Indicator Position */
+        .step-indicator {
+            margin: 0;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* --- THE FIX IS HERE --- */
+        .step-content { 
+            /* Subtracting the margin-left from 100% prevents overflow */
+            width: calc(100% - 100px); 
+            padding: 40px; 
+            margin-left: 100px; 
+        }
+        
+        .step-spacer { display: none; }
+    }
+    
+    @media (max-width: 500px) {
+        /* Even smaller screens */
+        .step-content {
+            margin-left: 85px; 
+            /* Updated Width Calculation for smaller margin */
+            width: calc(100% - 85px);
+            padding: 30px;
+        }
+
+        .sticky-heading { font-size: 2.8rem; }
+    }
+</style>
+
+<section class="journey-section">
+    <div class="journey-header">
+        <span class="sticky-pre">The Methodology</span>
+        <h2 class="sticky-heading">The Patient Journey.</h2>
+    </div>
+    
+    <div class="journey-container" id="journey-trigger">
+        <svg class="journey-path-svg" preserveAspectRatio="none">
+            <line x1="50%" y1="0" x2="50%" y2="100%" stroke="rgba(45, 35, 49, 0.1)" stroke-width="2" vector-effect="non-scaling-stroke" />
+            <path id="journey-progress-path" d="" stroke="#a3ff47" stroke-width="4" fill="none" stroke-linecap="round" />
+        </svg>
+
+        <div class="journey-step">
+            <div class="step-content">
+                <span class="step-number">Phase 01</span>
+                <h3 class="step-title">Biometric Audit</h3>
+                <p class="step-desc">Advanced diagnostic tools mapping structural imbalances and identifying kinetic chains that require immediate modulation.</p>
+            </div>
+            <div class="step-indicator"><div class="step-dot"></div></div>
+            <div class="step-spacer"></div>
+        </div>
+
+        <div class="journey-step">
+            <div class="step-content">
+                <span class="step-number">Phase 02</span>
+                <h3 class="step-title">Neural Modulation</h3>
+                <p class="step-desc">Targeted manual resets aimed at inflammation reduction and restoring neural signal clarity for optimal motor control.</p>
+            </div>
+            <div class="step-indicator"><div class="step-dot"></div></div>
+            <div class="step-spacer"></div>
+        </div>
+
+        <div class="journey-step">
+            <div class="step-content">
+                <span class="step-number">Phase 03</span>
+                <h3 class="step-title">Kinetic Training</h3>
+                <p class="step-desc">Corrective loading protocols and foundational movement patterns designed to build structural joint stability and resilience.</p>
+            </div>
+            <div class="step-indicator"><div class="step-dot"></div></div>
+            <div class="step-spacer"></div>
+        </div>
+
+        <div class="journey-step">
+            <div class="step-content">
+                <span class="step-number">Phase 04</span>
+                <h3 class="step-title">Optimization</h3>
+                <p class="step-desc">Sustainable human performance transition—integrating refined mechanics into your daily lifestyle or elite athletic discipline.</p>
+            </div>
+            <div class="step-indicator"><div class="step-dot"></div></div>
+            <div class="step-spacer"></div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. SVG PATH DRAWING LOGIC ---
+        const jPath = document.getElementById('journey-progress-path');
+        const jContainer = document.getElementById('journey-trigger');
+
+        const updatePath = () => {
+            if(!jPath || !jContainer) return;
+            
+            // Draw vertical line centered in container
+            jPath.setAttribute('d', `M 2 0 L 2 ${jContainer.scrollHeight}`);
+            
+            // Calculate total length
+            const jPathLen = jPath.getTotalLength();
+            
+            // Hide it initially
+            gsap.set(jPath, { 
+                strokeDasharray: jPathLen, 
+                strokeDashoffset: jPathLen 
+            });
+
+            // Reveal on scroll
+            gsap.to(jPath, { 
+                strokeDashoffset: 0, 
+                ease: "none",
+                scrollTrigger: { 
+                    trigger: "#journey-trigger", 
+                    start: "top center", 
+                    end: "bottom center", 
+                    scrub: 1 
+                }
+            });
+        };
+
+        // Init and Resize Listener
+        updatePath();
+        window.addEventListener('resize', updatePath);
+
+        // --- 2. STEP REVEAL LOGIC ---
+        document.querySelectorAll('.journey-step').forEach((step) => {
+            gsap.to(step.querySelector('.step-content'), { 
+                opacity: 1, 
+                y: 0, 
+                duration: 1.2, 
+                ease: "power4.out", 
+                scrollTrigger: { 
+                    trigger: step, 
+                    start: "top 75%" 
+                }
+            });
+
+            gsap.to(step.querySelector('.step-dot'), { 
+                opacity: 1, 
+                scale: 1, 
+                duration: 0.4, 
+                delay: 0.2, 
+                scrollTrigger: { 
+                    trigger: step, 
+                    start: "top 75%" 
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,175 @@
+---
+---
+
+<div class="hero-bg-container">
+    <div class="hero-overlay"></div>
+    <video class="bg-layer active" id="bg-0" muted loop playsinline autoplay poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070">
+        <source src="https://assets.zyrosite.com/dWxL2je49ks9BZq5/6786688_assistance_body_1280x720-EZSxCiSbSX85pgJt.mp4" type="video/mp4" media="(min-width: 1024px)">
+    </video>
+    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop" class="bg-layer" id="bg-1" alt="Recovery">
+    <img src="https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?q=80&w=2069&auto=format&fit=crop" class="bg-layer" id="bg-2" alt="Wellness">
+</div>
+
+<div class="view-mobile">
+    <section class="hero-container hero-mob-layout">
+        <div class="hero-mob-content" id="mob-hero-target">
+            <h1 class="hero-mob-title split-animate">Expert<br>Motion.</h1>
+            <p style="margin-bottom:20px;font-size:1rem;color:#ddd;" class="fade-up">Advanced biomechanics restoring your body to its peak functional state.</p> 
+            <a href="#" class="btn btn-dark fade-up">View Treatment</a>
+        </div>
+    </section>
+</div>
+
+<div class="view-desktop">
+    <section class="hero-container hero-desk-layout">
+        <div class="hero-desk-content" id="desk-title-target">
+            <h1 class="hero-desk-title split-animate">Expert<br>Motion.</h1>
+        </div>
+        <div class="hero-desk-aside" id="desk-aside-target">
+            <p style="margin-bottom:30px;font-size:1.1rem;line-height:1.6;" class="fade-up">Advanced biomechanics restoring your body to its peak functional state.</p>
+            <a href="#" class="btn btn-dark fade-up">View Treatment <span class="dot"></span></a>
+        </div>
+    </section>
+</div>
+
+<style>
+    /* --- VIEW GATING --- */
+    .view-desktop { display: none !important; }
+    .view-mobile { display: block !important; }
+
+    @media (min-width: 1024px) {
+        .view-desktop { display: block !important; }
+        .view-mobile { display: none !important; }
+    }
+
+    /* --- BACKGROUND --- */
+    .hero-bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 0; }
+    .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(45,35,49,0.4) 0%, transparent 50%, rgba(45,35,49,0.3) 100%); z-index: 2; pointer-events: none; }
+    .bg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; transform: scale(1); will-change: transform, opacity; }
+    .bg-layer.active { opacity: 1; z-index: 1; }
+
+    /* --- HERO STYLES --- */
+    .hero-container { 
+        position: relative; 
+        height: 100vh; 
+        width: 100%; 
+        max-width: 100vw;
+        z-index: 10; 
+        padding: 20px; 
+        display: flex; 
+        color: #fff;
+        box-sizing: border-box;
+    }
+    
+    .hero-mob-layout { align-items: flex-end; padding-bottom: 100px; }
+    .hero-mob-content { width: 100%; max-width: 100%; }
+    
+    .hero-desk-layout { align-items: flex-end; justify-content: space-between; padding: 0 60px 60px; }
+    .hero-desk-content { max-width: 75%; }
+    .hero-desk-aside { text-align: right; max-width: 300px; padding-bottom: 10px; }
+
+
+    /* --- SHARED BUTTONS --- */
+    :global(.btn) {
+        text-decoration: none; padding: 15px 30px; border-radius: 60px;
+        font-size: 0.8rem; font-weight: 800; display: inline-flex; align-items: center;
+        gap: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+        color: #fff;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+    :global(.btn-dark) { background: var(--vitality-gradient); color: #fff; box-shadow: 0 10px 25px rgba(88, 154, 49, 0.4); }
+    :global(.dot) { width: 10px; height: 10px; background: #fff; border-radius: 50%; box-shadow: 0 0 15px #fff; display: inline-block; }
+
+    /* Injected Content Styles */
+    :global(.hero-mob-title) { font-size: 3.5rem; line-height: 1; margin-bottom: 20px; word-break: break-word; }
+    :global(.hero-desk-title) { 
+        font-size: 9rem; 
+        line-height: 0.85; 
+        margin-bottom: 0; 
+        font-weight: 400; 
+        letter-spacing: -4px;
+        word-break: normal;
+        overflow-wrap: normal;
+        white-space: normal;
+    }
+    :global(.char) { display: inline-block; }
+</style>
+
+<script>
+    import { gsap } from "gsap";
+    import SplitType from 'split-type';
+
+    // DATA
+    const slides = [
+        { title: "Expert<br>Motion.", p: "Advanced biomechanics restoring your body to its peak functional state.", btn: "View Treatment", bgId: "bg-0" },
+        { title: "Precision<br>Recovery.", p: "Evidence-based protocols designed for elite wellness seekers.", btn: "Our Approach", bgId: "bg-1" },
+        { title: "Elite<br>Wellness.", p: "Experience the gold standard in human performance and scientific physiotherapy.", btn: "Meet Dr. Mohsin", bgId: "bg-2" }
+    ];
+    let currentIdx = 0;
+
+    // Wait for load to ensure everything is ready
+    window.addEventListener('load', () => {
+        // Initial Animation for static content
+        animateInitialStatic();
+        
+        // Start Carousel Loop
+        setInterval(() => { currentIdx = (currentIdx + 1) % slides.length; renderSlide(currentIdx); }, 6000);
+    });
+
+    const animateInitialStatic = () => {
+        try {
+            const titles = document.querySelectorAll('.split-animate');
+            titles.forEach(t => {
+                const split = new SplitType(t as HTMLElement, { types: 'chars' });
+                 // @ts-ignore
+                gsap.from(split.chars, { opacity: 0, y: 50, filter: "blur(10px)", stagger: 0.03, duration: 1, ease: "power4.out" });
+            });
+            const fades = document.querySelectorAll('.fade-up');
+            gsap.from(fades, { opacity: 0, y: 20, duration: 0.8, delay: 0.5, stagger: 0.1 });
+        } catch(e) {
+            console.error("Hero animation error:", e);
+        }
+    };
+
+    // ANIMATION RENDERER
+    const renderSlide = (index: number) => {
+        const data = slides[index];
+        document.querySelectorAll('.bg-layer').forEach(el => gsap.set(el, { zIndex: 0 }));
+        const activeBg = document.getElementById(data.bgId);
+        if(activeBg) {
+            gsap.set(activeBg, { zIndex: 1, opacity: 1 });
+            gsap.fromTo(activeBg, { scale: 1.0 }, { scale: 1.1, duration: 7, ease: "none", overwrite: "auto" });
+        }
+        slides.forEach((s, i) => { if(i !== index) { const o = document.getElementById(s.bgId); if(o) gsap.to(o, { opacity: 0, duration: 1 }); } });
+
+        const mobHTML = `<h1 class="hero-mob-title split-animate">${data.title}</h1><p style="margin-bottom:20px;font-size:1rem;color:#ddd;" class="fade-up">${data.p}</p><a href="#" class="btn btn-dark fade-up">${data.btn}</a>`;
+        const deskTitleHTML = `<h1 class="hero-desk-title split-animate">${data.title}</h1>`;
+        const deskAsideHTML = `<p style="margin-bottom:30px;font-size:1.1rem;line-height:1.6;" class="fade-up">${data.p}</p><a href="#" class="btn btn-dark fade-up">${data.btn} <span class="dot"></span></a>`;
+
+        const mobTarget = document.getElementById('mob-hero-target');
+        const deskTitleTarget = document.getElementById('desk-title-target');
+        const deskAsideTarget = document.getElementById('desk-aside-target');
+
+        if (mobTarget) animateTransition(mobTarget, mobHTML);
+        if (deskTitleTarget) animateTransition(deskTitleTarget, deskTitleHTML, false);
+        if (deskAsideTarget) animateTransition(deskAsideTarget, deskAsideHTML, true);
+    };
+
+    const animateTransition = (container: HTMLElement, newHTML: string, isSimple = false) => {
+        gsap.to(container.children, { opacity: 0, y: -20, duration: 0.5, onComplete: () => {
+            container.innerHTML = newHTML;
+            try {
+                if(isSimple) {
+                    gsap.fromTo(container.querySelectorAll('.fade-up'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" });
+                } else {
+                    const split = new SplitType(container.querySelector('.split-animate') as HTMLElement, { types: 'chars' });
+                     // @ts-ignore
+                    gsap.from(split.chars, { opacity: 0, y: 50, filter: "blur(10px)", stagger: 0.03, duration: 1, ease: "power4.out" });
+                    const extras = container.querySelectorAll('.fade-up');
+                    if(extras.length) gsap.fromTo(extras, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.5, stagger: 0.1 });
+                }
+            } catch(e) { console.error("Transition anim error", e); container.style.opacity = "1"; }
+        }});
+    };
+</script>

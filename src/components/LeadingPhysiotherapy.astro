@@ -1,0 +1,324 @@
+---
+---
+
+<div class="view-mobile">
+    <div class="mob-about-section">
+        <div class="about-blob ab-1" style="width: 300px; height: 300px;"></div>
+        
+        <div class="mob-about-content js-mob-reveal">
+            <h2>Leading Physiotherapy <br><span class="highlight-text">Innovation.</span></h2>
+            <p>
+                With over fifteen years of experience in human kinetics and sports science, we provide comprehensive physiotherapy consultancy for medical clinics, professional sports teams, and health-tech innovators.
+            </p>
+            <p>
+                Our team of clinical specialists combines evidence-based practice with advanced biomechanical analysis to deliver recovery solutions that optimize movement and longevity.
+            </p>
+        </div>
+
+        <div class="mob-image-stack">
+            <div class="mob-img-card js-mob-reveal">
+                <img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/pexels-yankrukov-5794055-87Xqg4KNqXuStc6G.jpg" alt="Biomechanical Analysis">
+            </div>
+            <div class="mob-img-card js-mob-reveal">
+                <img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/2149115564-Qmy3o6NxwF6hopgX.jpg" alt="Modern Rehabilitation">
+            </div>
+            <div class="mob-img-card js-mob-reveal">
+                <img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/83737-32qJ7hupb10nXmF7.jpg" alt="Performance Recovery">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="view-desktop">
+    <div class="premium-about-section" id="physio-section">
+        <div class="about-blob ab-1"></div>
+        <div class="about-blob ab-2"></div>
+        
+        <div class="about-container">
+            <div class="about-content js-desk-reveal">
+                <h2 class="about-title">Leading Physiotherapy <br><span class="highlight-text">Innovation.</span></h2>
+                <div class="about-desc">
+                    <p>
+                        With over fifteen years of experience in human kinetics and sports science, we provide comprehensive physiotherapy consultancy for medical clinics, professional sports teams, and health-tech innovators.
+                    </p>
+                    <br>
+                    <p>
+                        Our team of clinical specialists combines evidence-based practice with advanced biomechanical analysis to deliver recovery solutions that optimize movement and longevity. From injury prevention to elite performance protocols, we partner with you to set the highest standards in modern rehabilitative care.
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-carousel-column">
+                <div class="coverflow-scope" data-lenis-prevent>
+                  <div class="stage">
+                    <div class="actor">
+                        <div class="tilt-frame"><img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/pexels-yankrukov-5794055-87Xqg4KNqXuStc6G.jpg"></div>
+                    </div>
+                    <div class="actor">
+                        <div class="tilt-frame"><img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/2149115564-Qmy3o6NxwF6hopgX.jpg"></div>
+                    </div>
+                    <div class="actor">
+                        <div class="tilt-frame"><img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/83737-32qJ7hupb10nXmF7.jpg"></div>
+                    </div>
+                    <div class="actor">
+                        <div class="tilt-frame"><img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/2149115584-AaVMKSPVBaHOOIEu.jpg"></div>
+                    </div>
+                    <div class="actor">
+                        <div class="tilt-frame"><img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/pexels-yankrukov-5794055-1-ZGwEN98wFECZVxvv.jpg"></div>
+                    </div>
+                    <div class="actor">
+                        <div class="tilt-frame"><img src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/pexels-kampus-6111604-UVfr2Pni6VaGh6to.jpg"></div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        
+        // --- 1. GENERAL REVEAL ANIMATION (Works on both) ---
+        const observerOptions = { threshold: 0.1 };
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    (entry.target as HTMLElement).style.opacity = '1';
+                    (entry.target as HTMLElement).style.transform = 'translateY(0)';
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Mobile Elements to Reveal
+        const mobElements = document.querySelectorAll('.js-mob-reveal');
+        mobElements.forEach((el, index) => {
+            const element = el as HTMLElement;
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = `all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) ${index * 0.1}s`;
+            revealObserver.observe(element);
+        });
+
+        // Desktop Text Reveal
+        const deskText = document.querySelector('.js-desk-reveal') as HTMLElement;
+        if(deskText) {
+            deskText.style.opacity = '0';
+            deskText.style.transform = 'translateY(30px)';
+            deskText.style.transition = 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            revealObserver.observe(deskText);
+        }
+
+
+        // --- 2. DESKTOP ONLY LOGIC (3D Carousel) ---
+        if (window.innerWidth >= 1024) {
+            
+            const initInnovationCarousel = () => {
+                const scope = document.querySelector('.coverflow-scope');
+                if(!scope) return;
+
+                const actors = Array.from(scope.querySelectorAll('.actor')) as HTMLElement[];
+                const total = actors.length;
+                let currentIndex = 0;
+                let lastScrollTime = 0;
+                const scrollCooldown = 80; // Decreased slightly for responsiveness
+                const distX = 180;  
+                const distZ = -200; 
+                const rotY  = 60;   
+                const speed = 4000; 
+                let autoPlay: any; // Explicit type for TS
+
+                function update() {
+                    actors.forEach((actor, i) => {
+                        let offset = (i - currentIndex) % total;
+                        if (offset < -total / 2) offset += total;
+                        if (offset > total / 2) offset -= total;
+                        
+                        let zIndex = 100 - Math.abs(offset);
+                        const tiltFrame = actor.querySelector('.tilt-frame') as HTMLElement;
+                        
+                        if (offset === 0) {
+                            actor.style.transform = `translateX(0) translateZ(0) rotateY(0deg)`;
+                            actor.classList.remove('side-card');
+                            actor.style.pointerEvents = 'auto';
+                        } else {
+                            actor.classList.add('side-card');
+                            const x = offset * distX;
+                            const z = distZ; 
+                            const r = offset < 0 ? rotY : -rotY;
+                            actor.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${r}deg)`;
+                            actor.style.pointerEvents = 'none'; 
+                            if(tiltFrame) tiltFrame.style.transform = 'none';
+                        }
+
+                        actor.style.zIndex = zIndex.toString();
+                        actor.style.opacity = Math.abs(offset) > 2 ? '0' : '1';
+                    });
+                }
+
+                function next() { currentIndex = (currentIndex + 1) % total; update(); }
+                function prev() { currentIndex = (currentIndex - 1 + total) % total; update(); }
+
+                 autoPlay = setInterval(next, speed);
+
+                // --- EVENTS ---
+                scope.addEventListener('mouseenter', () => clearInterval(autoPlay));
+                scope.addEventListener('mouseleave', () => autoPlay = setInterval(next, speed));
+
+                // --- MOUSE WHEEL LOGIC (FIXED FOR SCROLL TRAPPING) ---
+                scope.addEventListener('wheel', (e) => {
+                    const wheelEvent = e as WheelEvent;
+                    // 1. Stop page from scrolling
+                    wheelEvent.preventDefault();
+                    wheelEvent.stopPropagation(); // Stop Lenis or other listeners
+                    
+                    if (Math.abs(wheelEvent.deltaY) < 10) return;
+                    
+                    const now = Date.now();
+                    if (now - lastScrollTime < scrollCooldown) return;
+                    lastScrollTime = now;
+                    
+                    clearInterval(autoPlay);
+                    if (wheelEvent.deltaY > 0) next(); else prev();
+
+                    setTimeout(() => {
+                        if (Date.now() - lastScrollTime >= scrollCooldown) autoPlay = setInterval(next, speed);
+                    }, scrollCooldown + 50); 
+                }, { passive: false }); // <--- Must be false to allow preventDefault()
+
+                // Click Logic
+                actors.forEach((actor, index) => {
+                    actor.addEventListener('click', () => {
+                        if(currentIndex !== index) { currentIndex = index; update(); }
+                    });
+                });
+
+                update();
+            };
+
+            initInnovationCarousel();
+        }
+    });
+</script>
+
+<style>
+    /* --- VISIBILITY TOGGLES --- */
+    .view-desktop { display: none !important; }
+    .view-mobile { display: block !important; }
+
+    @media (min-width: 1024px) {
+        .view-desktop { display: block !important; }
+        .view-mobile { display: none !important; }
+    }
+
+    /* --- DESKTOP STYLES (Your Original 3D CSS) --- */
+    .premium-about-section {
+        background-color: #0f172a; 
+        color: #f8fafc;
+        position: relative;
+        overflow: hidden;
+        padding: 150px 80px;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+        align-items: center;
+        z-index: 8;
+    }
+
+    /* Background Blobs (Shared) */
+    .about-blob {
+        position: absolute; 
+        border-radius: 50%; 
+        filter: blur(80px); 
+        opacity: 0.3;
+        animation: blobFloat 20s infinite ease-in-out alternate; 
+        z-index: 0;
+        pointer-events: none;
+    }
+    .ab-1 { width: 600px; height: 600px; background: #1e1b4b; top: -10%; right: -10%; }
+    .ab-2 { width: 500px; height: 500px; background: #312e81; bottom: -10%; left: -10%; animation-delay: -5s; }
+    
+    @keyframes blobFloat { 
+        0% { transform: translate(0, 0) scale(1); } 
+        100% { transform: translate(30px, 50px) scale(1.1); } 
+    }
+
+    .about-container { 
+        max-width: 1400px; width: 100%; position: relative; z-index: 2;
+        display: flex; align-items: center; justify-content: space-between; gap: 60px; 
+    }
+
+    .about-content { width: 45%; }
+    
+    .about-title { 
+        font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 30px; 
+        color: #ffffff; letter-spacing: -0.03em; margin-top: 0;
+    }
+    
+    .highlight-text { 
+        background: linear-gradient(90deg, #3b82f6, #a855f7, #ec4899, #3b82f6); 
+        background-size: 200% auto; 
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+        animation: gradientMove 4s linear infinite; 
+    }
+    
+    @keyframes gradientMove { 
+        0% { background-position: 0% 50%; } 
+        100% { background-position: 200% 50%; } 
+    }
+    
+    .about-desc { font-size: 1.1rem; line-height: 1.7; color: #cbd5e1; font-weight: 400; }
+
+    /* Carousel 3D Styles */
+    .about-carousel-column { width: 50%; height: 500px; position: relative; z-index: 10; }
+    .coverflow-scope { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; perspective: 1000px; }
+    .stage { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; display: flex; justify-content: center; align-items: center; }
+    
+    .actor {
+        position: absolute; width: 260px; height: 360px; will-change: transform;
+        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s, z-index 0.6s; cursor: pointer;
+    }
+
+    .tilt-frame {
+        width: 100%; height: 100%; position: relative; border-radius: 20px;
+        background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        -webkit-box-reflect: below 0px linear-gradient(transparent, transparent 20%, rgba(255,255,255,0.2));
+        transform-style: preserve-3d;
+    }
+
+    .tilt-frame img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 20px; transform: scale(1.01); }
+
+    .tilt-frame::after {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+        background: black; border-radius: 20px; opacity: 0; transition: opacity 0.6s;
+        z-index: 3; pointer-events: none;
+    }
+    :global(.actor.side-card .tilt-frame::after) { opacity: 0.5; }
+    :global(.actor.side-card .tilt-frame) { transform: none !important; backdrop-filter: none; -webkit-box-reflect: unset; }
+
+
+    /* --- MOBILE STYLES (Vertical Stack) --- */
+    .mob-about-section {
+        background-color: #0f172a;
+        padding: 80px 20px;
+        width: 100%;
+        position: relative;
+        overflow-x: hidden;
+    }
+    
+    .mob-about-content { margin-bottom: 60px; text-align: left; }
+    .mob-about-content h2 { font-size: 2.8rem; line-height: 1.1; margin: 0 0 20px 0; color: white; }
+    .mob-about-content p { color: #cbd5e1; line-height: 1.6; margin-bottom: 20px; }
+
+    .mob-image-stack { display: flex; flex-direction: column; gap: 30px; }
+    
+    .mob-img-card {
+        width: 100%; height: 350px; border-radius: 20px; overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+    }
+    .mob-img-card img { width: 100%; height: 100%; object-fit: cover; }
+</style>

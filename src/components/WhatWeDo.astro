@@ -1,0 +1,365 @@
+---
+---
+
+<section class="accordion-section" id="stack-trigger">
+    <div class="accordion-container">
+        <div class="accordion-left">
+            <div class="accordion-header-block">
+                <span class="sticky-pre fade-in-target">Target Focus</span>
+                <h2 class="split-text-target">Who We Help.</h2>
+            </div>
+            <div class="accordion-list">
+                <div class="accordion-item active" data-img="acc-img-1">
+                    <div class="acc-head">
+                        <h3 class="acc-title">Athletes</h3>
+                        <span class="acc-icon">+</span>
+                    </div>
+                    <div class="acc-body" style="height: auto; opacity: 1;">
+                        <div class="acc-content-inner">
+                            Return to peak competition levels with data-driven conditioning and elite kinetic analysis. We optimize biomechanics for explosive power and injury resilience.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" data-img="acc-img-2">
+                    <div class="acc-head">
+                        <h3 class="acc-title">Professionals</h3>
+                        <span class="acc-icon">+</span>
+                    </div>
+                    <div class="acc-body">
+                        <div class="acc-content-inner">
+                            Eliminate chronic neck and back pain through ergonomic recalibration and postural manual resets. Designed for the high-performance executive lifestyle.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" data-img="acc-img-3">
+                    <div class="acc-head">
+                        <h3 class="acc-title">Rehab Cases</h3>
+                        <span class="acc-icon">+</span>
+                    </div>
+                    <div class="acc-body">
+                        <div class="acc-content-inner">
+                            Accelerated clinical recovery post-operation via targeted tissue modulation and guided loading. We bridge the gap between surgery and full function.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" data-img="acc-img-4">
+                    <div class="acc-head">
+                        <h3 class="acc-title">Chronic Pain</h3>
+                        <span class="acc-icon">+</span>
+                    </div>
+                    <div class="acc-body">
+                        <div class="acc-content-inner">
+                            Break the pain cycle through advanced neural mapping and sustainable kinetic realignment. We treat the root cause, not just the symptoms.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" data-img="acc-img-5">
+                    <div class="acc-head">
+                        <h3 class="acc-title">Injuries</h3>
+                        <span class="acc-icon">+</span>
+                    </div>
+                    <div class="acc-body">
+                        <div class="acc-content-inner">
+                            Knee ligament and acute joint tears: Return to running without pain using focused biometric recovery and tissue regeneration protocols.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item" data-img="acc-img-6">
+                    <div class="acc-head">
+                        <h3 class="acc-title">Mobility</h3>
+                        <span class="acc-icon">+</span>
+                    </div>
+                    <div class="acc-body">
+                        <div class="acc-content-inner">
+                            Regain fluid joint movement and independent functional strength for life-long vitality. Agility and freedom of movement at any age.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-right">
+            <div class="acc-img-wrapper">
+                <img id="acc-img-1" class="acc-img active" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200" alt="Athlete">
+                <img id="acc-img-2" class="acc-img" src="https://assets.zyrosite.com/A3QlOV94WLSaL6xE/young-handsome-business-man-with-laptop-office-TMWFIVMbq3BL066L.jpg" alt="Professional">
+                <img id="acc-img-3" class="acc-img" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1200" alt="Rehab">
+                <img id="acc-img-4" class="acc-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1200" alt="Pain Relief">
+                <img id="acc-img-5" class="acc-img" src="https://images.unsplash.com/photo-1597452485669-2c7bb5fef90d?q=80&w=1200" alt="Injury">
+                <img id="acc-img-6" class="acc-img" src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?q=80&w=1200" alt="Mobility">
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import SplitType from 'split-type';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        // --- HEADER ANIMATION ---
+        const heading = document.querySelector('.split-text-target');
+        const preHeader = document.querySelector('.fade-in-target');
+
+        if(heading && preHeader) {
+            const split = new SplitType(heading as HTMLElement, { types: 'chars' });
+            
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.accordion-header-block',
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+
+            tl.fromTo(preHeader, 
+                { opacity: 0, y: 20 }, 
+                { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }
+            )
+            .fromTo(split.chars, 
+                { opacity: 0, y: 50, rotateX: -90 }, 
+                { opacity: 1, y: 0, rotateX: 0, stagger: 0.05, duration: 1, ease: "back.out(1.7)" }, 
+                "-=0.6"
+            );
+        }
+
+        // --- ACCORDION LOGIC ---
+        const accordions = document.querySelectorAll('.accordion-item');
+        const accImages = document.querySelectorAll('.acc-img');
+
+        accordions.forEach(acc => {
+            acc.addEventListener('click', () => {
+                const isActive = acc.classList.contains('active');
+
+                // 1. Close all other items
+                accordions.forEach(item => {
+                    if (item !== acc) {
+                        item.classList.remove('active');
+                        // Use GSAP for smooth closing animation
+                        gsap.to(item.querySelector('.acc-body'), {
+                            height: 0,
+                            opacity: 0,
+                            duration: 0.3
+                        });
+                    }
+                });
+                
+                // 2. Hide all images
+                accImages.forEach(img => img.classList.remove('active'));
+
+                // 3. Toggle Clicked Item
+                if (!isActive) {
+                    // Open the clicked item
+                    acc.classList.add('active');
+                    gsap.to(acc.querySelector('.acc-body'), {
+                        height: 'auto',
+                        opacity: 1,
+                        duration: 0.3
+                    });
+
+                    // Activate the corresponding image
+                    const imgId = acc.getAttribute('data-img');
+                    const targetImg = document.getElementById(imgId);
+                    if (targetImg) {
+                        targetImg.classList.add('active');
+                    }
+                } else {
+                    // If clicking the active item, close it (optional interaction)
+                    acc.classList.remove('active');
+                    gsap.to(acc.querySelector('.acc-body'), {
+                        height: 0,
+                        opacity: 0,
+                        duration: 0.3
+                    });
+                }
+            });
+        });
+    });
+</script>
+
+<style>
+    /* --- SECTION STYLES --- */
+    .accordion-section {
+        font-family: 'Inter', sans-serif;
+        padding: 150px 80px;
+        background-color: var(--off-white);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        z-index: 5;
+        box-sizing: border-box;
+        color: var(--premium-plum);
+    }
+
+    .accordion-container {
+        max-width: 1400px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        gap: 80px;
+        align-items: flex-start;
+    }
+
+    .accordion-left {
+        width: 50%;
+    }
+
+    .accordion-header-block {
+        margin-bottom: 60px;
+    }
+
+    .sticky-pre {
+        background: var(--vitality-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+        display: inline-block;
+        font-size: 0.9rem;
+    }
+
+    .accordion-header-block h2 {
+        color: var(--premium-plum);
+        font-size: 4rem;
+        letter-spacing: -2px;
+        margin: 0;
+        font-weight: 400;
+        line-height: 1.1;
+    }
+
+    /* --- ACCORDION LIST --- */
+    .accordion-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .accordion-item {
+        border-top: 1px solid rgba(45, 35, 49, 0.15);
+        cursor: pointer;
+        position: relative;
+        transition: background-color 0.3s ease;
+    }
+
+    .accordion-item:last-child {
+        border-bottom: 1px solid rgba(45, 35, 49, 0.15);
+    }
+
+    .acc-head {
+        padding: 30px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .acc-title {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 400;
+        color: var(--premium-plum);
+        transition: color 0.3s;
+        margin: 0;
+    }
+
+    .acc-icon {
+        font-size: 1.5rem;
+        transition: transform 0.3s;
+        color: rgba(45, 35, 49, 0.3);
+    }
+
+    .acc-body {
+        height: 0;
+        overflow: hidden;
+        opacity: 0;
+        /* Animation handled by GSAP */
+    }
+
+    .acc-content-inner {
+        padding-bottom: 30px;
+        font-size: 1.1rem;
+        color: #555;
+        line-height: 1.6;
+        max-width: 90%;
+    }
+
+    /* --- ACTIVE STATES --- */
+    .accordion-item.active .acc-title {
+        color: var(--primary-green);
+        font-weight: 600;
+    }
+
+    .accordion-item.active .acc-icon {
+        transform: rotate(45deg);
+        color: var(--primary-green);
+    }
+
+    /* --- RIGHT SIDE IMAGE STACKING --- */
+    .accordion-right {
+        width: 50%;
+        height: 70vh;
+        position: sticky;
+        top: 15vh;
+        border-radius: 40px;
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 40px 100px rgba(45, 35, 49, 0.1);
+    }
+
+    .acc-img-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+    }
+
+    .acc-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.1);
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 1;
+    }
+
+    .acc-img.active {
+        opacity: 1;
+        transform: scale(1);
+        z-index: 2;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 1024px) {
+        .accordion-section {
+            padding: 80px 20px;
+        }
+        .accordion-container {
+            flex-direction: column-reverse;
+            gap: 40px;
+        }
+
+        .accordion-left,
+        .accordion-right {
+            width: 100%;
+        }
+
+        .accordion-right {
+            height: 40vh;
+            position: relative;
+            top: 0;
+        }
+        
+        .accordion-header-block h2 {
+            font-size: 2.5rem;
+        }
+    }
+
+    /* Animation Helpers */
+    :global(.char) { display: inline-block; }
+</style>

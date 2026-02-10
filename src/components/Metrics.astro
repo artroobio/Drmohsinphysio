@@ -1,0 +1,157 @@
+---
+---
+
+<section class="metrics-section">
+    <div class="metrics-container">
+        <div class="metric-card">
+            <span class="metric-label">Volume</span>
+            <div class="metric-value">
+                <span class="counter" data-target="5000">0</span><span class="metric-suffix">+</span>
+            </div>
+            <span class="metric-label">Recoveries Completed</span>
+        </div>
+        
+        <div class="metric-card">
+            <span class="metric-label">Innovation</span>
+            <div class="metric-value">
+                <span class="counter" data-target="12">0</span><span class="metric-suffix">+</span>
+            </div>
+            <span class="metric-label">Performance Devices</span>
+        </div>
+        
+        <div class="metric-card">
+            <span class="metric-label">Efficacy</span>
+            <div class="metric-value">
+                <span class="counter" data-target="98">0</span><span class="metric-suffix">%</span>
+            </div>
+            <span class="metric-label">Patient Mobility Success</span>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        // 1. Reveal Cards (Slide Up + Fade In)
+        gsap.to(".metric-card", {
+            opacity: 1,
+            y: 0,
+            stagger: 0.2, // Delay between each card
+            duration: 1.2,
+            ease: "expo.out",
+            scrollTrigger: {
+                trigger: ".metrics-section",
+                start: "top 80%", // Starts when top of section hits 80% of viewport height
+                toggleActions: "play none none none" // Only play once
+            }
+        });
+
+        // 2. Count Up Numbers
+         // Use gsap.utils.toArray to handle multiple elements correctly
+         gsap.utils.toArray('.counter').forEach(el => {
+            const c = el as HTMLElement;
+            const target = parseInt(c.getAttribute('data-target') || '0');
+            
+            // Create a proxy object to animate the value
+            let obj = { val: 0 };
+
+            gsap.to(obj, {
+                val: target,
+                duration: 3,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: c,
+                    start: "top 90%",
+                    toggleActions: "play none none none"
+                },
+                onUpdate: () => {
+                     c.innerText = Math.round(obj.val).toString();
+                }
+            });
+        });
+    });
+</script>
+
+<style>
+    /* --- METRICS SECTION STYLES --- */
+    .metrics-section {
+        font-family: 'Inter', sans-serif;
+        padding: 150px 80px;
+        background-color: var(--off-white);
+        position: relative;
+        z-index: 5;
+        box-sizing: border-box;
+    }
+
+    .metrics-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+
+    .metric-card {
+        padding: 50px;
+        border-left: 3px solid var(--electric-lime);
+        background: #fff;
+        border-radius: 0 30px 30px 0;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        
+        /* Initial State for Animation */
+        transform: translateY(40px);
+        opacity: 0; 
+    }
+
+    .metric-label {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #888;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 10px;
+    }
+    
+    /* Bottom label specific styling if needed, or reuse above */
+    .metric-card .metric-label:last-child {
+        margin-bottom: 0;
+        margin-top: 10px;
+        color: var(--premium-plum);
+    }
+
+    .metric-value {
+        font-family: monospace; /* Technical/Clinical feel */
+        font-size: 5.5rem;
+        font-weight: 800;
+        color: var(--premium-plum);
+        letter-spacing: -5px;
+        line-height: 1;
+        margin: 15px 0;
+    }
+
+    .metric-suffix {
+        font-size: 3rem; /* Smaller than the number */
+        vertical-align: super;
+        margin-left: 5px;
+        color: var(--electric-lime);
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+        .metrics-section {
+            padding: 80px 20px;
+        }
+        .metrics-container {
+            grid-template-columns: 1fr; /* Stack vertically */
+            gap: 20px;
+        }
+        .metric-value {
+            font-size: 4rem;
+        }
+    }
+</style>
