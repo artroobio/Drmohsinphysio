@@ -3,7 +3,7 @@
 
 <div class="hero-bg-container">
     <div class="hero-overlay"></div>
-    <video class="bg-layer active" id="bg-0" muted loop playsinline autoplay poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070">
+    <video class="bg-layer active" id="bg-0" muted loop playsinline autoplay>
         <source src="https://assets.zyrosite.com/dWxL2je49ks9BZq5/6786688_assistance_body_1280x720-EZSxCiSbSX85pgJt.mp4" type="video/mp4" media="(min-width: 1024px)">
     </video>
     <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop" class="bg-layer" id="bg-1" alt="Recovery">
@@ -122,8 +122,9 @@
             const titles = document.querySelectorAll('.split-animate');
             titles.forEach(t => {
                 const split = new SplitType(t as HTMLElement, { types: 'chars' });
-                 // @ts-ignore
-                gsap.from(split.chars, { opacity: 0, y: 50, filter: "blur(10px)", stagger: 0.03, duration: 1, ease: "power4.out" });
+                if(split.chars) {
+                    gsap.from(split.chars, { opacity: 0, y: 50, filter: "blur(10px)", stagger: 0.03, duration: 1, ease: "power4.out" });
+                }
             });
             const fades = document.querySelectorAll('.fade-up');
             gsap.from(fades, { opacity: 0, y: 20, duration: 0.8, delay: 0.5, stagger: 0.1 });
@@ -143,7 +144,7 @@
         }
         slides.forEach((s, i) => { if(i !== index) { const o = document.getElementById(s.bgId); if(o) gsap.to(o, { opacity: 0, duration: 1 }); } });
 
-        const mobHTML = `<h1 class="hero-mob-title split-animate">${data.title}</h1><p style="margin-bottom:20px;font-size:1rem;color:#ddd;" class="fade-up">${data.p}</p><a href="#" class="btn btn-dark fade-up">${data.btn}</a>`;
+        const mobHTML = `<h1 class="hero-mob-title split-animate">${data.title}</h1><p style="margin-bottom:20px;font-size:1rem;color:var(--off-white);" class="fade-up">${data.p}</p><a href="#" class="btn btn-dark fade-up">${data.btn}</a>`;
         const deskTitleHTML = `<h1 class="hero-desk-title split-animate">${data.title}</h1>`;
         const deskAsideHTML = `<p style="margin-bottom:30px;font-size:1.1rem;line-height:1.6;" class="fade-up">${data.p}</p><a href="#" class="btn btn-dark fade-up">${data.btn} <span class="dot"></span></a>`;
 
@@ -164,8 +165,9 @@
                     gsap.fromTo(container.querySelectorAll('.fade-up'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" });
                 } else {
                     const split = new SplitType(container.querySelector('.split-animate') as HTMLElement, { types: 'chars' });
-                     // @ts-ignore
-                    gsap.from(split.chars, { opacity: 0, y: 50, filter: "blur(10px)", stagger: 0.03, duration: 1, ease: "power4.out" });
+                    if(split.chars) {
+                        gsap.from(split.chars, { opacity: 0, y: 50, filter: "blur(10px)", stagger: 0.03, duration: 1, ease: "power4.out" });
+                    }
                     const extras = container.querySelectorAll('.fade-up');
                     if(extras.length) gsap.fromTo(extras, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.5, stagger: 0.1 });
                 }

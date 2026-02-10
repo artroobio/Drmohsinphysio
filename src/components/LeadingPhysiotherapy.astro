@@ -215,7 +215,7 @@
 
     /* --- DESKTOP STYLES (Your Original 3D CSS) --- */
     .premium-about-section {
-        background-color: #0f172a; 
+        background-color: var(--premium-plum); 
         color: #f8fafc;
         position: relative;
         overflow: hidden;
@@ -237,8 +237,8 @@
         z-index: 0;
         pointer-events: none;
     }
-    .ab-1 { width: 600px; height: 600px; background: #1e1b4b; top: -10%; right: -10%; }
-    .ab-2 { width: 500px; height: 500px; background: #312e81; bottom: -10%; left: -10%; animation-delay: -5s; }
+    .ab-1 { width: 600px; height: 600px; background: var(--deep-forest); top: -10%; right: -10%; }
+    .ab-2 { width: 500px; height: 500px; background: var(--primary-green); bottom: -10%; left: -10%; animation-delay: -5s; }
     
     @keyframes blobFloat { 
         0% { transform: translate(0, 0) scale(1); } 
@@ -258,7 +258,7 @@
     }
     
     .highlight-text { 
-        background: linear-gradient(90deg, #3b82f6, #a855f7, #ec4899, #3b82f6); 
+        background: var(--vitality-gradient);
         background-size: 200% auto; 
         -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
         animation: gradientMove 4s linear infinite; 
@@ -302,7 +302,7 @@
 
     /* --- MOBILE STYLES (Vertical Stack) --- */
     .mob-about-section {
-        background-color: #0f172a;
+        background-color: var(--premium-plum);
         padding: 80px 20px;
         width: 100%;
         position: relative;

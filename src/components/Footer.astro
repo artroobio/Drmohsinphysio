@@ -1,0 +1,410 @@
+---
+---
+
+<footer class="footer-container" id="footer-trigger">
+    <div class="footer-content">
+        <!-- Brand Column -->
+        <div class="footer-brand footer-anim">
+            <h3 class="footer-logo">Dr. Mohsin<span class="dot">.</span></h3>
+            <p class="footer-tagline">Redefining movement through clinical precision and kinetic science.</p>
+            <div class="social-links">
+                <a href="#" class="social-icon" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="#" class="social-icon" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+                <a href="#" class="social-icon" aria-label="Twitter">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Links Column -->
+        <div class="footer-links footer-anim">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="/blog">Insights</a></li>
+            </ul>
+        </div>
+
+        <!-- Services Column -->
+        <div class="footer-links footer-anim">
+            <h4>Expertise</h4>
+            <ul>
+                <li><a href="#">Sports Recovery</a></li>
+                <li><a href="#">Post-Op Rehab</a></li>
+                <li><a href="#">Manual Therapy</a></li>
+                <li><a href="#">Chronic Pain</a></li>
+                <li><a href="#">Performance</a></li>
+            </ul>
+        </div>
+
+        <!-- Newsletter & Contact Column -->
+        <div class="footer-newsletter footer-anim">
+            <h4>Stay Connected</h4>
+            <p>Join our newsletter for the latest in kinetic science and recovery tips.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="Your email address" aria-label="Email Address" required>
+                <button type="submit" aria-label="Subscribe">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </form>
+            <div class="contact-mini">
+                <p><a href="mailto:contact@drmohsin.com">contact@drmohsin.com</a></p>
+                <p><a href="tel:+15550123456">+1 (555) 012-3456</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="copyright footer-anim-bottom">
+            &copy; {new Date().getFullYear()} Dr. Mohsin Physiotherapy. All rights reserved.
+        </div>
+        <div class="legal-links footer-anim-bottom">
+            <a href="/privacy">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="/terms">Terms of Service</a>
+            <span class="separator">|</span>
+            <a href="/cookies">Cookie Policy</a>
+            <span class="separator">|</span>
+            <a href="/accessibility">Accessibility</a>
+        </div>
+        <button id="back-to-top" class="back-to-top footer-anim-bottom" aria-label="Back to Top">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+        </button>
+    </div>
+</footer>
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import Lenis from 'lenis';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        // --- FOOTER ANIMATION ---
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: "#footer-trigger",
+                start: "top 85%",
+                toggleActions: "play none none reverse"
+            }
+        });
+
+        tl.from(".footer-anim", {
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power3.out"
+        })
+        .from(".footer-anim-bottom", {
+            y: 20,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.05,
+            ease: "power2.out"
+        }, "-=0.4");
+
+        // --- BACK TO TOP LOGIC ---
+        const backToTopBtn = document.getElementById('back-to-top');
+        if (backToTopBtn) {
+            backToTopBtn.addEventListener('click', () => {
+                const lenis = (window as any).lenis; // Access global lenis instance if available
+                if (lenis) {
+                    lenis.scrollTo(0);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        }
+    });
+</script>
+
+<style>
+    .footer-container {
+        background-color: var(--premium-plum);
+        color: #fff;
+        padding: 100px 80px 40px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.5fr; /* Adjusted for newsletter */
+        gap: 60px;
+        margin-bottom: 80px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 60px;
+    }
+
+    /* Brand Column */
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-logo {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: -1px;
+    }
+
+    .dot {
+        color: var(--electric-lime);
+    }
+
+    .footer-tagline {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+        max-width: 300px;
+        font-size: 1rem;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .social-icon:hover {
+        background: var(--electric-lime);
+        color: var(--premium-plum);
+        transform: translateY(-3px);
+    }
+
+    /* Links Columns */
+    .footer-links h4, .footer-newsletter h4 {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .footer-links ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+        color: var(--electric-lime);
+    }
+
+    /* Newsletter Column */
+    .footer-newsletter {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-newsletter p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+        font-size: 0.95rem;
+    }
+
+    .newsletter-form {
+        display: flex;
+        gap: 10px;
+        margin-top: 5px;
+    }
+
+    .newsletter-form input {
+        flex: 1;
+        padding: 12px 20px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.9rem;
+        transition: border-color 0.3s ease;
+    }
+
+    .newsletter-form input:focus {
+        outline: none;
+        border-color: var(--electric-lime);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .newsletter-form button {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--vitality-gradient);
+        border: none;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .newsletter-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(163, 255, 71, 0.3);
+    }
+
+    .contact-mini {
+        margin-top: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .contact-mini a {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-size: 0.9rem;
+    }
+    .contact-mini a:hover { color: var(--electric-lime); }
+
+
+    /* Bottom Bar */
+    .footer-bottom {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+        position: relative; /* For Back to Top positioning context if needed */
+    }
+
+    .legal-links {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap; /* Allow wrapping on small screens */
+    }
+
+    .legal-links a {
+        color: rgba(255, 255, 255, 0.5);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .legal-links a:hover {
+        color: #fff;
+    }
+
+    .separator {
+        opacity: 0.3;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.8);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-left: 20px; /* Spacing from legal links */
+    }
+
+    .back-to-top:hover {
+        background: var(--electric-lime);
+        color: var(--premium-plum);
+        border-color: var(--electric-lime);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .footer-content {
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .footer-brand, .footer-newsletter {
+             /* Adjust spanning if needed, or keep 2 col grid */
+        }
+    }
+
+    @media (max-width: 768px) {
+        .footer-container {
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            grid-template-columns: 1fr;
+            gap: 50px;
+            text-align: center;
+        }
+
+        .footer-brand {
+            align-items: center;
+        }
+
+        .footer-links ul {
+            align-items: center;
+        }
+
+        .social-links {
+            justify-content: center;
+        }
+
+        .newsletter-form {
+            max-width: 400px;
+            margin: 5px auto 0;
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .legal-links {
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .back-to-top {
+            margin-left: 0;
+        }
+    }
+</style>

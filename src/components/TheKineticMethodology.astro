@@ -39,25 +39,59 @@
         
         gsap.ticker.lagSmoothing(0);
 
+        // Wait for fonts to load before splitting text
+        document.fonts.ready.then(() => {
+            // --- HEADER TEXT ANIMATION ---
+            const foundationsLabel = document.querySelector('.foundations-anim');
+            const foundationsHeading = document.querySelector('.animate-foundations-title');
 
-        // --- STICKY METHODOLOGY ---
-        const scrollItems = document.querySelectorAll('.scroll-item');
-        scrollItems.forEach((item) => {
-            const caption = item.querySelector('.scroll-caption') as HTMLElement;
-            if(caption) {
-                const s = new SplitType(caption, { types: 'chars' });
-                 // @ts-ignore
-                gsap.set(s.chars, { opacity: 0.2 });
+            if(foundationsLabel && foundationsHeading) {
+                // Remove SplitType for label to preserve gradient text
+                const splitHeading = new SplitType(foundationsHeading as HTMLElement, { types: 'chars' });
                 
-                ScrollTrigger.create({
-                    trigger: item, start: "top center", end: "bottom center",
-                    onToggle: self => {
-                        item.classList.toggle('is-active', self.isActive);
-                         // @ts-ignore
-                        gsap.to(s.chars, { opacity: self.isActive ? 1 : 0.2, color: self.isActive ? "#a3ff47" : "#fff", duration: 0.5 });
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '.sticky-left',
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
                     }
                 });
+
+                tl.fromTo(foundationsLabel, 
+                    { opacity: 0, y: 20 }, 
+                    { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }
+                )
+                .fromTo(splitHeading.chars, 
+                    { opacity: 0, y: 100, rotateX: -90 }, 
+                    { opacity: 1, y: 0, rotateX: 0, stagger: 0.05, duration: 1, ease: "back.out(1.7)" }, 
+                    "-=0.4"
+                );
             }
+
+            // --- STICKY METHODOLOGY ---
+            const scrollItems = document.querySelectorAll('.scroll-item');
+            scrollItems.forEach((item) => {
+                const caption = item.querySelector('.scroll-caption') as HTMLElement;
+                if(caption) {
+                    const s = new SplitType(caption, { types: 'chars' });
+                     // @ts-ignore
+                    gsap.set(s.chars, { opacity: 0.2, y: 10 });
+                    
+                    ScrollTrigger.create({
+                        trigger: item, start: "top center", end: "bottom center",
+                        onToggle: self => {
+                            item.classList.toggle('is-active', self.isActive);
+                            if (self.isActive) {
+                                // @ts-ignore
+                                gsap.to(s.chars, { opacity: 1, y: 0, color: "#a3ff47", stagger: 0.02, duration: 0.5, ease: "power2.out" });
+                            } else {
+                                // @ts-ignore
+                                gsap.to(s.chars, { opacity: 0.2, y: 10, color: "#fff", stagger: 0.02, duration: 0.5 });
+                            }
+                        }
+                    });
+                }
+            });
         });
 
         const mm = gsap.matchMedia();
@@ -127,4 +161,8 @@
         .sticky-left h2 { font-size: 2.5rem; }
         .scroll-caption { font-size: 1.2rem; justify-content: center; }
     }
+
+    /* Animation Helpers */
+    :global(.char) { display: inline-block; }
+    .animate-foundations-title { perspective: 400px; }
 </style>
